@@ -1,0 +1,83 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+void display(struct Node *head) {
+    if (head == NULL) printf("List is empty.");
+    while (head != NULL) {
+        printf("%d -> ", head->data);
+        head = head->next;
+    }
+    printf("NULL\n");
+}
+
+int main(void) {
+    struct Node *head = NULL, *tail = NULL, *temp;
+    int n, value, i;
+
+    printf("How many initial nodes? ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++) {
+        temp = malloc(sizeof(struct Node));
+        if (temp == NULL) return 1;
+        printf("Enter value: ");
+        scanf("%d", &temp->data);
+        temp->next = NULL;
+
+        if (head == NULL) head = tail = temp;
+        else {
+            tail->next = temp;
+            tail = temp;
+        }
+    }
+
+    printf("Initial list: ");
+    display(head);
+
+    temp = malloc(sizeof(struct Node));
+    if (temp == NULL) return 1;
+    printf("Enter value to insert at end: ");
+    scanf("%d", &temp->data);
+    temp->next = NULL;
+
+    if (head == NULL) head = temp;
+    else tail->next = temp;
+    tail = temp;
+
+    printf("After insertion: ");
+    display(head);
+
+    printf("Enter value to delete: ");
+    scanf("%d", &value);
+
+    struct Node *current = head, *previous = NULL;
+    while (current != NULL && current->data != value) {
+        previous = current;
+        current = current->next;
+    }
+
+    if (current == NULL) {
+        printf("Value not found.\n");
+    } else {
+        if (previous == NULL) head = current->next;
+        else previous->next = current->next;
+        if (current == tail) tail = previous;
+        free(current);
+        printf("Value deleted.\n");
+    }
+
+    printf("Final list: ");
+    display(head);
+
+    while (head != NULL) {
+        temp = head;
+        head = head->next;
+        free(temp);
+    }
+    return 0;
+}
